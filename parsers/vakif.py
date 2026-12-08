@@ -20,6 +20,66 @@ class VakifBankParser(BaseParser):
         if re.search(r"\bGELEN\b", TU): self.data["is_gelen"] = True
         if re.search(r"\bGİDEN\b|\bGIDEN\b", TU): self.data["is_giden"] = True
 
+
+        
+
+        # ----------------------------------------------------
+        # VAKIFBANK FORMAT TÜR 4
+        # BANKOMAT-724 / HESABA EFT
+        # Yeni format - eski kurallardan bağımsız
+        # ----------------------------------------------------
+        if (
+            "BANKOMAT-724/" in TU
+            and re.search(r"İŞLEM\s*:\s*HESABA\s+EFT", t, re.I)
+        ):
+
+            # Alıcı ve gönderen isimlerini oku
+            def get_field(label):
+                pattern = (
+                    r"(?im)^\s*" + re.escape(label) +
+                    r"\s*:\s*(.*?)\s*$"
+                )
+                m = re.search(pattern, t)
+                return m.group(1).strip() if m else ""
+
+            self.data["alici"] = get_field(
+                "ALICI AD SOYAD/UNVAN"
+            )
+
+            self.data["gonderen"] = get_field(
+                "GÖNDEREN AD SOYAD/UNVAN"
+            )
+
+            # Tarih - TARİH/SAAT etiketi aynı satırda adresle birlikte
+            m_date = re.search(
+                r"TARİH/SAAT\s*:\s*(\d{2}[./]\d{2}[./]\d{4})",
+                t,
+                flags=re.I
+            )
+
+            if m_date:
+                self.data["islemtarihi"] = (
+                    m_date.group(1).replace("/", ".")
+                )
+
+            # Tutar - özellikle TUTAR etiketinden sonra oku
+            m_tutar = re.search(
+                r"(?im)\bTUTAR\s*:\s*([0-9.,]+)\s*TL",
+                t
+            )
+
+            if m_tutar:
+                self.data["tutar"] = parse_amount(
+                    m_tutar.group(1)
+                )
+
+            # İşlem yönü
+            self.data["is_eft"] = True
+            self.data["is_giden"] = True
+            self.data["is_gelen"] = False
+
+
+
         # 2. Tarih ve Tutar
         m_date = re.search(r"İŞLEM(?:\s+TARİHİ|\s+TARİHİ\s+)?\s*[:]*\s*([0-9]{2}[./][0-9]{2}[./][0-9]{4})", t, flags=re.I)
         if m_date: self.data["islemtarihi"] = m_date.group(1).replace("/", ".")
