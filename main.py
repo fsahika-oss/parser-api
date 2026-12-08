@@ -92,7 +92,7 @@ def banka_tespit(text):
         return "enpara"
     if "WWW.GARANTIBBVA.COM.TR" in up or "T. GARANTİ BANKASI A.Ş." in up or "GARANTI" in up or "GARANTİ" in up:
         return "garanti"  
-    if "VAKIFBANK" in up or "TÜRKİYE VAKIFLAR BANKASI T.A.O" in up or "WWW.VAKIFBANK.COM.TR" in up or "SİCİL NUMARASI: 776444" in up  or  "BANKOMAT-724/" in up:
+    if "VAKIFBANK" in up or "TÜRKİYE VAKIFLAR BANKASI T.A.O" in up or "WWW.VAKIFBANK.COM.TR" in up or "SİCİL NUMARASI: 776444" in up or "BANKOMAT-724/" in up:
         return "vakif"     
     if "WWW.YAPIKREDI.COM.TR" in up or "YAPI VE KREDİ BANKASI A.Ş." in  up or "MERSIS NO: 0937002089200741" in up:
         return "yapikredi"   
