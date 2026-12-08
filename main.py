@@ -37,6 +37,8 @@ def banka_tespit(text):
     head_text = "\n".join(head_lines).upper()
     
     # HEADER bazlı güçlü tespit
+    if "BANKOMAT-724/" in head_text:
+        return "vakif"
     if "VAKIFBANK" in head_text:
         return "vakif"
     if "GARANTI" in head_text or "GARANTİ" in head_text:
