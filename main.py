@@ -106,7 +106,7 @@ def banka_tespit(text):
         return "teb"            
     if any(x in up for x in ["VAKIF KATILIM", "VAKIFKATILIM"]): 
         return "vakifkatilim"       
-    if ("AKBANK" in up or "AKBANK T.A.Ş" in up or "WWW.AKBANK.COM" 
+    if ("AKBANK" in up or "AKBANK T.A.Ş" in up or "WWW.AKBANK.COM" in up
         or "GENEL MÜDÜRLÜK: SABANCI CENTER" in up or "VERGİ NO: 0150015264" in up):
         return "akbank"    
                
